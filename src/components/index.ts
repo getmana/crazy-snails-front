@@ -11,7 +11,7 @@ export { AdminSidebar } from './layout/AdminSidebar/AdminSidebar';
 export { AdminThemeProvider } from './layout/AdminThemeProvider';
 export { AdminThemeToggle } from './layout/AdminThemeToggle';
 export { Footer } from './layout/Footer';
-export { Header } from './layout/Header';
+export { Header } from './layout/Header/Header';
 export { LocaleSwitcher } from './layout/LocaleSwitcher';
 export { ToastMessage } from './layout/ToastMessage';
 export { ToastMessageWrapper } from './layout/ToastMessageWrapper';

@@ -5,6 +5,10 @@
         "albums": "Albums",
         "grandpa": "Grandpa"
     },
+    "mobileMenu": {
+        "open": "Open menu",
+        "title": "Menu"
+    },
     "title": {
         "stories": "Stories",
         "albums": "Albums",

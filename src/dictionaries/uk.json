@@ -5,6 +5,10 @@
         "albums": "Альбоми",
         "grandpa": "Мій дідусь"
     },
+    "mobileMenu": {
+        "open": "Відкрити меню",
+        "title": "Меню"
+    },
     "title": {
         "stories": "Історії",
         "albums": "Альбоми",

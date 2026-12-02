@@ -3,10 +3,11 @@
 import Link from 'next/link';
 
 import { LocaleSwitcher } from '@/components/layout/LocaleSwitcher';
+import { MenuItems } from '@/components/layout/MenuItems';
 import { Icon } from '@/components/shared/Icon/Icon';
 import { Locale } from '@/i18n-config';
 
-import { MenuItems } from './MenuItems';
+import { MobileMenu } from './components/MobileMenu';
 
 type HeaderProps = {
     locale: Locale;
@@ -25,16 +26,22 @@ export const Header = ({
     hasDivider = false,
     hideLocaleSwitcher = false,
 }: HeaderProps) => {
+    const localeSwitcher = hideLocaleSwitcher ? null : <LocaleSwitcher locale={locale} />;
+
     return (
         <header className={bgClassName}>
             <div className="content">
-                <div className={`${hasBorder ? 'border-grey-blue-border border-b' : ''} flex items-center justify-between`}>
+                <div className={`${hasBorder ? 'border-grey-blue-border border-b' : ''} flex items-center justify-between gap-4`}>
                     <Link href={`/${locale}`}>
-                        <Icon icon="Logo" className={`${textClassName} h-32 w-md`} />
+                        <Icon icon="Logo" className={`${textClassName} h-24 w-36 sm:w-48 lg:h-32 lg:w-md`} />
                     </Link>
-                    <div className="flex flex-col items-end gap-4">
+                    <div className="hidden flex-col items-end gap-4 lg:flex">
                         <MenuItems locale={locale} textClassName={textClassName} hasDivider={hasDivider} />
-                        {hideLocaleSwitcher ? null : <LocaleSwitcher locale={locale} />}
+                        {localeSwitcher}
+                    </div>
+                    <div className="flex items-center gap-2 lg:hidden">
+                        {localeSwitcher}
+                        <MobileMenu locale={locale} bgClassName={bgClassName} textClassName={textClassName} />
                     </div>
                 </div>
             </div>

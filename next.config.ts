@@ -2,13 +2,7 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
     images: {
-        remotePatterns: [
-            {
-                protocol: 'http',
-                hostname: 'localhost',
-                port: '4000',
-            },
-        ],
+        remotePatterns: [new URL(`${process.env.NEXT_PUBLIC_CS_API}/uploads/**`)],
     },
     async redirects() {
         return [

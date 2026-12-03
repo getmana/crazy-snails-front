@@ -5,6 +5,9 @@
         "albums": "Albums",
         "grandpa": "Grandpa"
     },
+    "footer": {
+        "navLabel": "Footer navigation"
+    },
     "mobileMenu": {
         "open": "Open menu",
         "title": "Menu"

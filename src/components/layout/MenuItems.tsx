@@ -34,7 +34,9 @@ export const MenuItems = ({ locale, textClassName, isFooter = false, hasDivider 
                     >
                         {text}
                     </Link>
-                    {hasDivider && i !== arr.length - 1 ? <span className="font-caveat text-custom-blue px-4">/</span> : null}
+                    {hasDivider && i !== arr.length - 1 ? (
+                        <span className="font-caveat text-custom-blue hidden px-4 md:inline">/</span>
+                    ) : null}
                 </li>
             ))}
         </ul>

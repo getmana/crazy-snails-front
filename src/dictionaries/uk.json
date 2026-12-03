@@ -5,6 +5,9 @@
         "albums": "Альбоми",
         "grandpa": "Мій дідусь"
     },
+    "footer": {
+        "navLabel": "Навігація у футері"
+    },
     "mobileMenu": {
         "open": "Відкрити меню",
         "title": "Меню"

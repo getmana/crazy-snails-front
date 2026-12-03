@@ -1,8 +1,14 @@
 import type { NextConfig } from 'next';
 
+const csApiUrl = process.env.NEXT_PUBLIC_CS_API;
+
+if (!csApiUrl) {
+    throw new Error('NEXT_PUBLIC_CS_API is not set');
+}
+
 const nextConfig: NextConfig = {
     images: {
-        remotePatterns: [new URL(`${process.env.NEXT_PUBLIC_CS_API}/uploads/**`)],
+        remotePatterns: [new URL(`${csApiUrl}/uploads/**`)],
     },
     async redirects() {
         return [

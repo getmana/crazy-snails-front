@@ -26,14 +26,16 @@ export const MenuItems = ({ locale, textClassName, isFooter = false, hasDivider 
     return (
         <ul className={cn('flex gap-4 pt-6', className)}>
             {menuItems.map(({ link, text }, i, arr) => (
-                <Link key={text} href={link} className="flex" onClick={onItemClick}>
-                    <li
+                <li key={text} className="flex">
+                    <Link
+                        href={link}
+                        onClick={onItemClick}
                         className={`${textClassName} ${pathname === link && allowActiveStyle ? 'border-common-green border-b-4' : ''} font-extrabold uppercase`}
                     >
                         {text}
-                    </li>
+                    </Link>
                     {hasDivider && i !== arr.length - 1 ? <span className="font-caveat text-custom-blue px-4">/</span> : null}
-                </Link>
+                </li>
             ))}
         </ul>
     );

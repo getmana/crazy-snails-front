@@ -11,6 +11,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_CS_API: ${{ vars.NEXT_PUBLIC_CS_API }}
     steps:
       - uses: actions/checkout@v7
 

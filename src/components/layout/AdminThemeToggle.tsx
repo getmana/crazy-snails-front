@@ -4,8 +4,8 @@ import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
 
+import { saveUserPreferences } from '@/actions/saveUserPreferences';
 import { Button } from '@/components/ui/button';
-import { internalAPIRoutes } from '@/utils';
 
 export const AdminThemeToggle = () => {
     const { resolvedTheme, setTheme } = useTheme();
@@ -25,10 +25,7 @@ export const AdminThemeToggle = () => {
         const nextTheme = isDark ? 'light' : 'dark';
         setTheme(nextTheme);
 
-        fetch(internalAPIRoutes.editUser, {
-            method: 'PATCH',
-            body: JSON.stringify({ adminTheme: nextTheme }),
-        }).catch(() => {});
+        saveUserPreferences({ adminTheme: nextTheme }).catch(() => {});
     };
 
     return (

@@ -2,9 +2,10 @@
 
 import { usePathname, useRouter } from 'next/navigation';
 
+import { saveUserPreferences } from '@/actions/saveUserPreferences';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { i18n, Locale, LOCALE_COOKIE_MAX_AGE, LOCALE_COOKIE_NAME } from '@/i18n-config';
-import { getLocaleFromCookie, getPathWithLocale, internalAPIRoutes } from '@/utils';
+import { getPathWithLocale } from '@/utils';
 
 type LocaleSwitcherProps = {
     locale: Locale;
@@ -16,16 +17,13 @@ export const LocaleSwitcher = ({ locale, className = '' }: LocaleSwitcherProps) 
     const router = useRouter();
 
     const handleChange = (nextLocale: string) => {
-        if (!nextLocale || nextLocale === getLocaleFromCookie()) return;
+        if (!nextLocale || nextLocale === locale) return;
         const typedLocale = nextLocale as Locale;
 
         document.cookie = `${LOCALE_COOKIE_NAME}=${typedLocale}; path=/; max-age=${LOCALE_COOKIE_MAX_AGE}; samesite=lax`;
         router.replace(getPathWithLocale(pathname, typedLocale));
 
-        fetch(internalAPIRoutes.editUser, {
-            method: 'PATCH',
-            body: JSON.stringify({ locale: typedLocale }),
-        }).catch(() => {});
+        saveUserPreferences({ locale: typedLocale }).catch(() => {});
     };
 
     return (

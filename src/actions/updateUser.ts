@@ -5,11 +5,15 @@ import { cookies } from 'next/headers';
 
 import { fetchWithAuth } from '@/api/authFetch';
 import { readErrorResponse, toUnauthorizedError, toUnexpectedError } from '@/api/readErrorResponse';
+import { type Locale } from '@/i18n-config';
 import { SessionData, sessionOptions } from '@/lib';
+import { type AdminTheme } from '@/types';
 
 export type UpdateUserPayload = {
     username?: string;
     email?: string;
+    locale?: Locale;
+    adminTheme?: AdminTheme;
 };
 
 export const updateUser = async (payload: UpdateUserPayload) => {

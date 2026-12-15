@@ -46,7 +46,6 @@ export const SignInForm = ({ locale }: SignInFormProps) => {
     const onSubmit = async (data: SignInSchemaType) => {
         setIsLoading(true);
         reset();
-        console.log('===================', JSON.stringify(data));
         try {
             const res = await fetch(internalAPIRoutes.signin, { body: JSON.stringify(data), method: 'POST' });
             if (!res.ok) {

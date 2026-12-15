@@ -28,7 +28,7 @@ Built as a FE repo to NestJS BE project to grow API design skills through real p
 
 ## Architecture highlights
 
-**BFF (Backend-For-Frontend) layer** — Route Handlers (`/api/sign-in`, `/api/sign-up`, `/api/photos`) and Server Actions act as a secure proxy to the external API. The browser never calls the backend API directly (only uploaded images are loaded from the backend's `/uploads`); session tokens stay server-side in an encrypted iron-session cookie.
+**BFF (Backend-For-Frontend) layer** — Route Handlers (`/api/sign-in`, `/api/photos`) and Server Actions act as a secure proxy to the external API. The browser never calls the backend API directly (only uploaded images are loaded from the backend's `/uploads`); session tokens stay server-side in an encrypted iron-session cookie.
 
 **Composable middleware pipeline** — instead of a monolithic `middleware.ts`, each concern (locale detection, session validation, token refresh, route guards) is a self-contained module in `src/middlewares/` with its own `match` pattern. The pipeline runs them in sequence and short-circuits on redirect.
 
@@ -55,7 +55,8 @@ Admin routes split each entity into a read-only view (`/dashboard/stories/[id]`)
 
 **Implemented**
 
-- Public site: home page (About, Albums preview, Stories preview, Grandpa section), albums listing, stories listing + single story page, Grandpa page, sign-in, sign-up
+- Public site: home page (About, Albums preview, Stories preview, Grandpa section), albums listing, stories listing + single story page, Grandpa page, sign-in
+- Sign-up — built but hidden: registration is closed, so the page and its `/api/sign-up` route sit in private `_`-prefixed folders (`_signup`, `_sign-up`) that Next.js doesn't route. Kept for the future Basimtuklet platform site.
 - Admin panel (protected): dashboard, edit user profile
 - Admin — stories: create, list, read-only view, edit (multilingual title/subtitle/rich-text description; hero, pair, gallery and carousel photo blocks with captions), publish, delete
 - Admin — albums: create (activity types, countries, date range, multilingual fields), list, read-only view, edit (rich-text description, photos with cover selection, per-photo notes), publish, delete
@@ -72,23 +73,12 @@ Admin routes split each entity into a read-only view (`/dashboard/stories/[id]`)
 
 ## Running locally
 
-The app needs the NestJS backend running locally — `CS_API` points at it. Set it up first by following the **Running locally** section of the [crazy-snails-nest README](https://github.com/getmana/crazy-snails-nest#running-locally).
-
 ```bash
 npm install
+cp .env.example .env.local
 ```
 
-Create a `.env.local` file:
-
-```
-CS_API=http://localhost:4000              # backend API, used server-side
-NEXT_PUBLIC_CS_API=http://localhost:4000  # same backend, used in the browser to load uploaded images
-SESSION_SECRET=<random string, min 32 chars>
-SITE_OWNER_ID=<backend user id whose public stories and albums this site shows>
-FRONTEND_API_SECRET=<same value as FRONTEND_API_SECRET in the backend's .env>  # server-only, never NEXT_PUBLIC_
-```
-
-`4000` matches the `PORT` in the backend's example `.env`; change both if you run the backend elsewhere.
+Fill in `.env.local`; each variable is explained in [`.env.example`](.env.example). It points `CS_API` and `NEXT_PUBLIC_CS_API` at the deployed API. To work against a local backend instead, set both to `http://localhost:4000` (the `PORT` in the backend's example `.env`) and set the backend up by following the **Running locally** section of the [crazy-snails-nest README](https://github.com/getmana/crazy-snails-nest#running-locally).
 
 ```bash
 npm run dev

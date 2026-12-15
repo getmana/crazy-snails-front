@@ -11,7 +11,7 @@ covers:
   - src/actions/saveUserPreferences.ts
   - src/actions/updateUser.ts
   - src/app/api/sign-in/route.ts
-  - src/app/api/sign-up/route.ts
+  - src/app/api/_sign-up/route.ts
   - src/components/auth/SignInForm/SignInForm.tsx
   - src/components/auth/SignUpForm/SignUpForm.tsx
   - cs-nest: src/modules/users/dto/users.dto.ts
@@ -75,8 +75,10 @@ The cookie is written before navigating, so the admin redirect always sees the n
 
 ## Sign-up, sign-in, sign-out
 
-- **Sign-up**: the new user's language is the locale of the sign-up page they're on. The
+- **Sign-up** *(hidden)*: the new user's language is the locale of the sign-up page they're on. The
   form sends it, and the route falls back to the default if it is missing or not supported.
+  Registration is closed, so the sign-up page and route sit in private (`_`-prefixed) folders that
+  Next.js doesn't route; the code is kept for the future platform site.
 - **Sign-in**: the API returns the user's `locale`. The frontend's sign-in route sets the cookie
   to it and passes it back, and the form redirects to the dashboard in that locale (falling
   back to the sign-in page's locale if the API returned none).
@@ -109,6 +111,6 @@ page. These cases were judged acceptable.
 - Switcher: `LocaleSwitcher` (`src/components/layout/`); saving: `saveUserPreferences`,
   which calls `updateUser` (`src/actions/`).
 - Sign-in cookie: `src/app/api/sign-in/route.ts`; redirect after sign-in: `SignInForm`.
-- Sign-up language: `src/app/api/sign-up/route.ts`.
+- Sign-up language: `src/app/api/_sign-up/route.ts`.
 - API (cs-nest): the stored `locale` and what it accepts in `createUserSchema` and
   `updateUserSchema` (`src/modules/users/dto/users.dto.ts`); the sign-in response in `AuthService`.

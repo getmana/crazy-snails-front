@@ -50,9 +50,7 @@ export const SignUpForm = ({ locale }: SignUpFormProps) => {
                 const error = await readErrorResponse(res);
                 setToastMessage({ message: getApiErrorMessage(error, apiErrors), type: 'error' });
             } else {
-                const response = await res.json();
                 setToastMessage({ message: signedUp, type: 'success' });
-                console.log('sign up response data ==>', response.data);
                 router.push(`/${locale}/signin`);
             }
         } catch {

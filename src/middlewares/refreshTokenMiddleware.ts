@@ -14,7 +14,6 @@ const TIME_TO_REFRESH_TOKEN = 120; // 2min
 
 export const refreshTokenMiddleware: MiddlewareFunction = {
     run: async (request) => {
-        console.log('refresh middleware runs**************');
         const cookieStore = await cookies();
         const session: IronSession<SessionData> = await getIronSession(cookieStore, sessionOptions);
 
@@ -35,7 +34,6 @@ export const refreshTokenMiddleware: MiddlewareFunction = {
                         method: 'POST',
                         headers: { Authorization: `Bearer ${user.refreshToken}` },
                     });
-                    console.log('refreshing in middleware=============================');
 
                     if (!response.ok) {
                         console.error('Refresh token failed');

@@ -8,8 +8,7 @@ export default async function Albums(props: { params: Promise<{ locale: Locale }
 
     const { title, subtitle } = await getDictionary(locale);
 
-    const albumsData = await getPublicAlbums();
-    console.log('albums published', albumsData);
+    await getPublicAlbums();
 
     return (
         <div className="section">

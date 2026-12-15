@@ -45,7 +45,7 @@ export const SignUpForm = ({ locale }: SignUpFormProps) => {
         setIsLoading(true);
         reset();
         try {
-            const res = await fetch(internalAPIRoutes.signup, { body: JSON.stringify(data), method: 'POST' });
+            const res = await fetch(internalAPIRoutes.signup, { body: JSON.stringify({ ...data, locale }), method: 'POST' });
             if (!res.ok) {
                 const error = await readErrorResponse(res);
                 setToastMessage({ message: getApiErrorMessage(error, apiErrors), type: 'error' });

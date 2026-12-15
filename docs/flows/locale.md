@@ -1,7 +1,11 @@
 ---
 covers:
   - i18n-config.ts
+  - src/middlewares/index.ts
   - src/middlewares/localeMiddleware.ts
+  - src/middlewares/adminLocaleMiddleware.ts
+  - src/middlewares/authPagesMiddleware.ts
+  - src/middlewares/helpers/getCookieLocale.ts
   - src/utils/getLocale.ts
   - src/components/layout/LocaleSwitcher.tsx
   - src/actions/saveUserPreferences.ts
@@ -21,8 +25,8 @@ Which language the site is shown in, and how a user's own language is remembered
 
 > **Status (2026-12-15):** built: the URL and fallback rules, the switcher (cookie and
 > saving to the DB), sign-in (cookie and redirect to the user's language), and sign-up
-> storing the sign-up page's language. Planned, not built yet: the redirect of admin pages
-> to the user's language, redirecting signed-in users away from sign-in and sign-up, and
+> storing the sign-up page's language, the redirect of admin pages to the user's language,
+> and redirecting signed-in users away from sign-in and sign-up. Planned, not built yet:
 > resetting the cookie at sign-out (there is no sign-out yet).
 
 ## The big picture
@@ -52,7 +56,7 @@ language.
 |---|---|
 | Public page with a locale in the URL (anyone) | The URL locale, as is |
 | No locale in the URL (anyone) | Redirect to the first match of: the cookie, the browser's `Accept-Language`, the default. If the cookie was missing, it is set to the result |
-| Signed in, admin page (`/dashboard...`) | The user's language. If the URL locale differs from the cookie, redirect to the same path in the cookie's locale *(planned)* |
+| Signed in, admin page (`/dashboard...`) | The user's language. If the URL locale differs from the cookie, redirect to the same path in the cookie's locale. Only page loads (`GET`) are redirected, never Server Action calls |
 
 The "no locale in the URL" case needs no special rule for signed-in users. Their cookie was set
 to their own language at sign-in, so the chain gives their language. For anonymous visitors it
@@ -76,7 +80,8 @@ The cookie is written before navigating, so the admin redirect always sees the n
 - **Sign-in**: the API returns the user's `locale`. The frontend's sign-in route sets the cookie
   to it and passes it back, and the form redirects to the dashboard in that locale (falling
   back to the sign-in page's locale if the API returned none).
-- **Signed-in user opening sign-in or sign-up** *(planned)*: redirected to the dashboard.
+- **Signed-in user opening sign-in or sign-up**: redirected to the dashboard in the user's
+  locale (the cookie, otherwise the page's locale).
 - **Sign-out and session expiry** *(planned)*: the cookie is removed, so the next visitor in this
   browser starts from `Accept-Language` and the default rather than the previous user's language.
 
@@ -95,6 +100,10 @@ page. These cases were judged acceptable.
 
 - Locales, default, cookie name and lifetime: `i18n`, `LOCALE_COOKIE_NAME`,
   `LOCALE_COOKIE_MAX_AGE` in `i18n-config.ts`.
+- Admin redirect and sign-in/sign-up redirect: `adminLocaleMiddleware` and `authPagesMiddleware`
+  (`src/middlewares/`), both reading the cookie through `getCookieLocale`. `adminLocaleMiddleware`
+  doesn't check the session itself: it relies on coming after `sessionMiddleware` and
+  `refreshTokenMiddleware` in the `middlewares` list, which send anonymous users to sign-in first.
 - Fallback chain and cookie setting: `localeMiddleware` (`src/middlewares/`), using
   `getLocaleFromAcceptLanguage` and `isValidLocale` (`src/utils/getLocale.ts`).
 - Switcher: `LocaleSwitcher` (`src/components/layout/`); saving: `saveUserPreferences`,

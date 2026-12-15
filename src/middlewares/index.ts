@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+import { adminLocaleMiddleware } from './adminLocaleMiddleware';
+import { authPagesMiddleware } from './authPagesMiddleware';
 import { localeMiddleware } from './localeMiddleware';
 import { pathnameMiddleware } from './pathnameMiddleware';
 import { refreshTokenMiddleware } from './refreshTokenMiddleware';
@@ -10,4 +12,11 @@ export type MiddlewareFunction = {
     match?: string | RegExp;
 };
 
-export const middlewares: MiddlewareFunction[] = [localeMiddleware, sessionMiddleware, refreshTokenMiddleware, pathnameMiddleware];
+export const middlewares: MiddlewareFunction[] = [
+    localeMiddleware,
+    sessionMiddleware,
+    authPagesMiddleware,
+    refreshTokenMiddleware,
+    adminLocaleMiddleware,
+    pathnameMiddleware,
+];

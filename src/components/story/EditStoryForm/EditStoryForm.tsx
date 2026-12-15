@@ -101,7 +101,6 @@ export const EditStoryForm = ({ story, locale }: EditStoryFormProps) => {
         const ukDesc = !isTiptapDocEmpty(data.descriptionUk) ? data.descriptionUk : null;
         const resolvedDescription = ((preferredLocale === 'en' ? enDesc || ukDesc : ukDesc || enDesc) ?? undefined) as
             TiptapDocument | undefined;
-        console.log('data to submit===>', data);
         return {
             title: resolvedTitle,
             titleEn: data.titleEn,

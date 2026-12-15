@@ -10,15 +10,6 @@ const nextConfig: NextConfig = {
     images: {
         remotePatterns: [new URL(`${csApiUrl}/uploads/**`)],
     },
-    async redirects() {
-        return [
-            {
-                source: '/',
-                destination: '/uk',
-                permanent: true,
-            },
-        ];
-    },
     webpack: (config) => {
         config.module.rules.push({
             test: /\.svg/,

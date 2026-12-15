@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 
 import { i18n, LOCALE_COOKIE_MAX_AGE, LOCALE_COOKIE_NAME } from '@/i18n-config';
-import { getLocaleFromAcceptLanguage, isValidLocale } from '@/utils';
+import { getLocaleFromAcceptLanguage, getPathWithLocale, isValidLocale } from '@/utils';
 
 import { MiddlewareFunction } from './index';
 
@@ -22,7 +22,7 @@ export const localeMiddleware: MiddlewareFunction = {
         const hasValidCookie = !!cookieLocale && isValidLocale(cookieLocale);
         const detectedLocale = hasValidCookie ? cookieLocale : getLocaleFromAcceptLanguage(request.headers.get('accept-language'));
 
-        const response = NextResponse.redirect(new URL(`/${detectedLocale}${pathname.startsWith('/') ? '' : '/'}${pathname}`, request.url));
+        const response = NextResponse.redirect(new URL(getPathWithLocale(pathname, detectedLocale), request.url));
 
         if (!hasValidCookie) {
             response.cookies.set(LOCALE_COOKIE_NAME, detectedLocale, {

@@ -7,6 +7,7 @@ import { apiFetch } from '@/api/apiFetch';
 import { SessionData, sessionOptions } from '@/lib';
 import { getLocaleFromPathname } from '@/utils';
 
+import { DASHBOARD_MATCH } from './helpers';
 import { MiddlewareFunction } from './index';
 
 const TIME_TO_REFRESH_TOKEN = 120; // 2min
@@ -58,5 +59,5 @@ export const refreshTokenMiddleware: MiddlewareFunction = {
 
         return NextResponse.next();
     },
-    match: '/((?!api|_next/static|_next/image|favicon.ico).*/dashboard.*)',
+    match: DASHBOARD_MATCH,
 };

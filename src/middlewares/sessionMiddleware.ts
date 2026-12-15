@@ -6,6 +6,7 @@ import { i18n } from '@/i18n-config';
 import { SessionData, sessionOptions } from '@/lib';
 import { getLocaleFromPathname } from '@/utils';
 
+import { DASHBOARD_MATCH } from './helpers';
 import { MiddlewareFunction } from './index';
 
 export const sessionMiddleware: MiddlewareFunction = {
@@ -23,5 +24,5 @@ export const sessionMiddleware: MiddlewareFunction = {
         }
         return NextResponse.next();
     },
-    match: '/((?!api|_next/static|_next/image|favicon.ico).*/dashboard.*)',
+    match: DASHBOARD_MATCH,
 };

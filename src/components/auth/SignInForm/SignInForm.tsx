@@ -61,7 +61,8 @@ export const SignInForm = ({ locale }: SignInFormProps) => {
                     localStorage.setItem(ADMIN_THEME_STORAGE_KEY, adminTheme);
                 }
 
-                router.push(`/${locale}/dashboard`);
+                const userLocale = response.locale as Locale | undefined;
+                router.push(`/${userLocale ?? locale}/dashboard`);
             }
         } catch {
             setToastMessage({ message: apiErrors[API_ERROR_CODES.UNEXPECTED_ERROR], type: 'error' });

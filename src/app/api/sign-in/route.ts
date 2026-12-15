@@ -32,8 +32,10 @@ export async function POST(request: Request) {
         session.user = { accessToken, refreshToken, id };
         await session.save();
 
-        if (locale && isValidLocale(locale)) {
-            cookieStore.set(LOCALE_COOKIE_NAME, locale, {
+        const userLocale = locale && isValidLocale(locale) ? locale : undefined;
+
+        if (userLocale) {
+            cookieStore.set(LOCALE_COOKIE_NAME, userLocale, {
                 path: '/',
                 maxAge: LOCALE_COOKIE_MAX_AGE,
                 sameSite: 'lax',
@@ -42,6 +44,7 @@ export async function POST(request: Request) {
 
         return Response.json({
             message: 'Successfully signed in',
+            locale: userLocale,
             adminTheme: isValidAdminTheme(adminTheme) ? adminTheme : undefined,
         });
     } catch (e) {

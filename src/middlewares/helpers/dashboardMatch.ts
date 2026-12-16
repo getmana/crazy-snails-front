@@ -1,1 +1,3 @@
-export const DASHBOARD_MATCH = '/((?!api|_next/static|_next/image|favicon.ico).*/dashboard.*)';
+import { i18n } from '@/i18n-config';
+
+export const DASHBOARD_MATCH = `^/(${i18n.locales.join('|')})/dashboard(/|$)`;

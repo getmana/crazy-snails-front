@@ -9,6 +9,9 @@ if (!csApiUrl) {
 const nextConfig: NextConfig = {
     images: {
         remotePatterns: [new URL(`${csApiUrl}/uploads/**`)],
+        minimumCacheTTL: 2678400, // 31 days
+        deviceSizes: [640, 1080, 1600],
+        imageSizes: [160, 480],
     },
     webpack: (config) => {
         config.module.rules.push({

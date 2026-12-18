@@ -16,7 +16,7 @@ export default async function StoryPublicPage(props: {
     } = await getDictionary(locale);
 
     const response = await apiFetch(`/stories/${id}`);
-    if (response.status === 404) {
+    if (!response.ok) {
         notFound();
     }
     const story: Story = await response.json();

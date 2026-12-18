@@ -1,11 +1,12 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidateTag } from 'next/cache';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 
 import { fetchWithAuth } from '@/api/authFetch';
 import { readErrorResponse, toUnexpectedError } from '@/api/readErrorResponse';
+import { CACHE_TAGS } from '@/constants';
 import { CarouselPhotoInput } from '@/types';
 import type { TiptapDocument } from '@/types/tiptap';
 
@@ -39,8 +40,7 @@ export const updateStory = async (id: number, payload: UpdateStoryPayload) => {
         }
         const responseData = await response.json();
 
-        revalidatePath('/[locale]/dashboard/stories/[id]', 'page');
-        revalidatePath('/[locale]/dashboard/stories', 'page');
+        revalidateTag(CACHE_TAGS.PUBLIC_STORIES);
 
         return { data: responseData, error: null };
     } catch (e: unknown) {

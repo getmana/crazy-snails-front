@@ -1,4 +1,5 @@
 import { apiFetch } from '@/api/apiFetch';
+import { CACHE_TAGS, PUBLIC_PAGES_REVALIDATE_SECONDS } from '@/constants';
 import { PublicStoriesResponse } from '@/types';
 
 export const getPublicStories = async (): Promise<PublicStoriesResponse> => {
@@ -7,17 +8,13 @@ export const getPublicStories = async (): Promise<PublicStoriesResponse> => {
         return { items: [], nextCursor: null };
     }
 
-    try {
-        const response = await apiFetch(`/users/${process.env.SITE_OWNER_ID}/stories`);
+    const response = await apiFetch(`/users/${process.env.SITE_OWNER_ID}/stories`, {
+        next: { tags: [CACHE_TAGS.PUBLIC_STORIES], revalidate: PUBLIC_PAGES_REVALIDATE_SECONDS },
+    });
 
-        if (!response.ok) {
-            throw new Error(`Public stories request failed with status ${response.status}`);
-        }
-        const storiesData: PublicStoriesResponse = await response.json();
-
-        return storiesData;
-    } catch (e) {
-        console.error('Failed to fetch public stories, falling back to an empty list:', e);
-        return { items: [], nextCursor: null };
+    if (!response.ok) {
+        throw new Error(`Public stories request failed with status ${response.status}`);
     }
+
+    return response.json();
 };

@@ -1,11 +1,12 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidateTag } from 'next/cache';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 
 import { fetchWithAuth } from '@/api/authFetch';
 import { readErrorResponse, toUnexpectedError } from '@/api/readErrorResponse';
+import { CACHE_TAGS } from '@/constants';
 
 export const deleteStory = async (id: number) => {
     try {
@@ -15,7 +16,7 @@ export const deleteStory = async (id: number) => {
             return { error: await readErrorResponse(response) };
         }
 
-        revalidatePath('/[locale]/dashboard/stories', 'page');
+        revalidateTag(CACHE_TAGS.PUBLIC_STORIES);
 
         return { error: null };
     } catch (e: unknown) {

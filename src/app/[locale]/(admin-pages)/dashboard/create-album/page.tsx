@@ -1,3 +1,5 @@
+import { connection } from 'next/server';
+
 import { getActivityTypes } from '@/api/getActivityTypes';
 import { getCountriesByLocale } from '@/api/getCountriesByLocale';
 import { CreateAlbumForm } from '@/components';
@@ -5,6 +7,8 @@ import { Locale } from '@/i18n-config';
 import { getDictionary } from '@/utils';
 
 export default async function CreateAlbum(props: { params: Promise<{ locale: Locale }> }) {
+    await connection();
+
     const { locale } = await props.params;
 
     const { title } = await getDictionary(locale);

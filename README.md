@@ -34,7 +34,7 @@ Built as a FE repo to NestJS BE project to grow API design skills through real p
 
 **Dual token-refresh safety net** — access tokens are refreshed both proactively in middleware (2-minute lookahead window before expiry, JWT decoded via `jose`) and reactively in `fetchWithAuth` (on 401, with a `refreshInProgress` deduplication lock to prevent concurrent refresh races).
 
-**Custom dictionary-based i18n** (no library) — locale detected from cookie then `Accept-Language` header, embedded in the URL as `/[locale]/...`, propagated to Server Actions via a custom `x-locale` request header injected by middleware. Dictionaries are lazy-loaded and delivered via React Context. Locale preference is also persisted per-user on the backend.
+**Custom dictionary-based i18n** (no library) — locale detected from cookie then `Accept-Language` header, embedded in the URL as `/[locale]/...` and passed to Server Actions as an argument by the components that call them. Dictionaries are lazy-loaded and delivered via React Context. Locale preference is also persisted per-user on the backend.
 
 **Server Actions for mutations and authenticated reads** — creating, updating, publishing and deleting stories and albums, updating the user profile, and loading/saving photo notes run as `'use server'` actions. Actions that navigate on success `redirect()` with a `?toast=` key; actions called mid-edit (like saving a photo note) don't navigate.
 

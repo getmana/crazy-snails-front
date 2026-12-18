@@ -1,11 +1,12 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidateTag } from 'next/cache';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 
 import { fetchWithAuth } from '@/api/authFetch';
 import { readErrorResponse, toUnexpectedError } from '@/api/readErrorResponse';
+import { CACHE_TAGS } from '@/constants';
 import type { TiptapDocument } from '@/types/tiptap';
 
 export type UpdateAlbumPayload = {
@@ -39,8 +40,7 @@ export const updateAlbum = async (id: number, payload: UpdateAlbumPayload) => {
         }
         const responseData = await response.json();
 
-        revalidatePath('/[locale]/dashboard/albums/[id]', 'page');
-        revalidatePath('/[locale]/dashboard/albums', 'page');
+        revalidateTag(CACHE_TAGS.PUBLIC_ALBUMS);
 
         return { data: responseData, error: null };
     } catch (e: unknown) {

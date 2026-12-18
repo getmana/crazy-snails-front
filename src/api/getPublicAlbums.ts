@@ -1,4 +1,5 @@
 import { apiFetch } from '@/api/apiFetch';
+import { CACHE_TAGS, PUBLIC_PAGES_REVALIDATE_SECONDS } from '@/constants';
 import { PublicAlbumsResponse } from '@/types';
 
 export const getPublicAlbums = async (): Promise<PublicAlbumsResponse> => {
@@ -7,16 +8,13 @@ export const getPublicAlbums = async (): Promise<PublicAlbumsResponse> => {
         return { items: [], nextCursor: null };
     }
 
-    try {
-        const response = await apiFetch(`/users/${process.env.SITE_OWNER_ID}/albums`);
-        if (!response.ok) {
-            throw new Error(`Public albums request failed with status ${response.status}`);
-        }
-        const albumsData: any = await response.json();
+    const response = await apiFetch(`/users/${process.env.SITE_OWNER_ID}/albums`, {
+        next: { tags: [CACHE_TAGS.PUBLIC_ALBUMS], revalidate: PUBLIC_PAGES_REVALIDATE_SECONDS },
+    });
 
-        return albumsData;
-    } catch (e) {
-        console.error('Failed to fetch public albums, falling back to an empty list:', e);
-        return { items: [], nextCursor: null };
+    if (!response.ok) {
+        throw new Error(`Public albums request failed with status ${response.status}`);
     }
+
+    return response.json();
 };

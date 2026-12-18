@@ -1,11 +1,12 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidateTag } from 'next/cache';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 
 import { fetchWithAuth } from '@/api/authFetch';
 import { readErrorResponse, toUnexpectedError } from '@/api/readErrorResponse';
+import { CACHE_TAGS } from '@/constants';
 
 export const deleteAlbum = async (id: number) => {
     try {
@@ -15,7 +16,7 @@ export const deleteAlbum = async (id: number) => {
             return { error: await readErrorResponse(response) };
         }
 
-        revalidatePath('/[locale]/dashboard/albums', 'page');
+        revalidateTag(CACHE_TAGS.PUBLIC_ALBUMS);
 
         return { error: null };
     } catch (e: unknown) {

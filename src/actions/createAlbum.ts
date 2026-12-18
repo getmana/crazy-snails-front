@@ -1,10 +1,11 @@
 'use server';
 
-import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 
 import { fetchWithAuth } from '@/api/authFetch';
 import { readErrorResponse, toUnexpectedError } from '@/api/readErrorResponse';
+import type { Locale } from '@/i18n-config';
+import { toLocale } from '@/utils';
 
 export type CreateAlbumPayload = {
     title: string;
@@ -34,7 +35,7 @@ export const createAlbum = async (payload: CreateAlbumPayload) => {
     }
 };
 
-export const createAlbumWithRedirect = async (payload: CreateAlbumPayload) => {
+export const createAlbumWithRedirect = async (payload: CreateAlbumPayload, locale: Locale) => {
     const { data, error } = await createAlbum(payload);
     if (error) {
         return error;
@@ -42,8 +43,5 @@ export const createAlbumWithRedirect = async (payload: CreateAlbumPayload) => {
 
     const { id } = data;
 
-    const headersList = await headers();
-    const locale = headersList.get('x-locale');
-
-    redirect(`/${locale}/dashboard/albums/${id}/edit?toast=album-created`);
+    redirect(`/${toLocale(locale)}/dashboard/albums/${id}/edit?toast=album-created`);
 };

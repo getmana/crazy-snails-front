@@ -123,7 +123,7 @@ export const EditStoryForm = ({ story, locale }: EditStoryFormProps) => {
     const submit = (publish: boolean) =>
         handleSubmit((data) => {
             startTransition(async () => {
-                const result = await updateStoryWithRedirect(story.id, buildPayload(data, publish));
+                const result = await updateStoryWithRedirect(story.id, buildPayload(data, publish), locale);
                 if (result) {
                     setToastMessage({ message: getApiErrorMessage(result, apiErrors), type: 'error' });
                 }
@@ -272,7 +272,7 @@ export const EditStoryForm = ({ story, locale }: EditStoryFormProps) => {
                         {publishBtn}
                     </Button>
                     <DeleteConfirmDialog
-                        action={() => deleteStoryWithRedirect(story.id)}
+                        action={() => deleteStoryWithRedirect(story.id, locale)}
                         title={confirmDelete}
                         confirmLabel={deleteBtn}
                         cancelLabel={cancelBtn}

@@ -140,7 +140,7 @@ export const EditAlbumForm = ({ album, locale, countries, activities }: EditAlbu
     const submit = (publish: boolean) =>
         handleSubmit((data) => {
             startTransition(async () => {
-                const result = await updateAlbumWithRedirect(album.id, buildPayload(data, publish));
+                const result = await updateAlbumWithRedirect(album.id, buildPayload(data, publish), locale);
                 if (result) {
                     setToastMessage({ message: getApiErrorMessage(result, apiErrors), type: 'error' });
                 }
@@ -274,7 +274,7 @@ export const EditAlbumForm = ({ album, locale, countries, activities }: EditAlbu
                         {publishBtn}
                     </Button>
                     <DeleteConfirmDialog
-                        action={() => deleteAlbumWithRedirect(album.id)}
+                        action={() => deleteAlbumWithRedirect(album.id, locale)}
                         title={confirmDelete}
                         confirmLabel={deleteBtn}
                         cancelLabel={cancelBtn}

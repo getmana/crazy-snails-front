@@ -1,13 +1,14 @@
 'use server';
 
 import { revalidateTag } from 'next/cache';
-import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 
 import { fetchWithAuth } from '@/api/authFetch';
 import { readErrorResponse, toUnexpectedError } from '@/api/readErrorResponse';
 import { CACHE_TAGS } from '@/constants';
+import type { Locale } from '@/i18n-config';
 import type { TiptapDocument } from '@/types/tiptap';
+import { toLocale } from '@/utils';
 
 export type UpdateAlbumPayload = {
     title?: string;
@@ -48,14 +49,11 @@ export const updateAlbum = async (id: number, payload: UpdateAlbumPayload) => {
     }
 };
 
-export const updateAlbumWithRedirect = async (id: number, payload: UpdateAlbumPayload) => {
+export const updateAlbumWithRedirect = async (id: number, payload: UpdateAlbumPayload, locale: Locale) => {
     const { error } = await updateAlbum(id, payload);
     if (error) {
         return error;
     }
 
-    const headersList = await headers();
-    const locale = headersList.get('x-locale');
-
-    redirect(`/${locale}/dashboard/albums/${id}?toast=album-updated`);
+    redirect(`/${toLocale(locale)}/dashboard/albums/${id}?toast=album-updated`);
 };

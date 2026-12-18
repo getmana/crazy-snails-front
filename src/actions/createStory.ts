@@ -1,10 +1,11 @@
 'use server';
 
-import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 
 import { fetchWithAuth } from '@/api/authFetch';
 import { readErrorResponse, toUnexpectedError } from '@/api/readErrorResponse';
+import type { Locale } from '@/i18n-config';
+import { toLocale } from '@/utils';
 
 export type CreateStoryPayload = {
     title: string;
@@ -30,7 +31,7 @@ export const createStory = async (payload: CreateStoryPayload) => {
     }
 };
 
-export const createStoryWithRedirect = async (payload: CreateStoryPayload) => {
+export const createStoryWithRedirect = async (payload: CreateStoryPayload, locale: Locale) => {
     const { data, error } = await createStory(payload);
     if (error) {
         return error;
@@ -38,8 +39,5 @@ export const createStoryWithRedirect = async (payload: CreateStoryPayload) => {
 
     const { id } = data;
 
-    const headersList = await headers();
-    const locale = headersList.get('x-locale');
-
-    redirect(`/${locale}/dashboard/stories/${id}/edit?toast=story-created`);
+    redirect(`/${toLocale(locale)}/dashboard/stories/${id}/edit?toast=story-created`);
 };

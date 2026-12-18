@@ -2,7 +2,7 @@ export { capitalizeFirstLetter } from './capitalizeFirstLetter';
 export { getApiErrorMessage } from './getApiErrorMessage';
 export { type DictionaryType, getDictionary } from './getDictionary';
 export { getErrorMessage } from './getErrorMessage';
-export { getLocaleFromAcceptLanguage, getLocaleFromPathname, isValidLocale } from './getLocale';
+export { getLocaleFromAcceptLanguage, getLocaleFromPathname, isValidLocale, toLocale } from './getLocale';
 export { getLocaleFromCookie } from './getLocaleFromCookie';
 export { getLocalizedActivityTypes } from './getLocalizedActivityTypes';
 export {

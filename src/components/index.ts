@@ -16,6 +16,7 @@ export { LocaleSwitcher } from './layout/LocaleSwitcher';
 export { ToastMessage } from './layout/ToastMessage';
 export { ToastMessageWrapper } from './layout/ToastMessageWrapper';
 export { AdminListRow } from './shared/AdminListRow';
+export { EmptyState } from './shared/EmptyState';
 export { Heading } from './shared/Heading';
 export { Icon } from './shared/Icon/Icon';
 export { CreateStoryForm } from './story/CreateStoryForm/CreateStoryForm';

@@ -229,5 +229,13 @@
         "message": "We couldn't find the page you're looking for. It might have moved, or never existed at all.",
         "homeBtn": "Back home",
         "dashboardBtn": "Back to dashboard"
+    },
+    "albumsPage": {
+        "emptyHeading": "Nothing here yet",
+        "emptyMessage": "Our snails are still out on the road with the camera. The first albums will crawl in soon."
+    },
+    "grandpaPage": {
+        "emptyHeading": "Grandpa's notebook is still being unpacked",
+        "emptyMessage": "The pages of his bicycle trip will appear here soon."
     }
 }

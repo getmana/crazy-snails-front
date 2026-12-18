@@ -1,14 +1,15 @@
 'use server';
 
 import { revalidateTag } from 'next/cache';
-import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 
 import { fetchWithAuth } from '@/api/authFetch';
 import { readErrorResponse, toUnexpectedError } from '@/api/readErrorResponse';
 import { CACHE_TAGS } from '@/constants';
+import type { Locale } from '@/i18n-config';
 import { CarouselPhotoInput } from '@/types';
 import type { TiptapDocument } from '@/types/tiptap';
+import { toLocale } from '@/utils';
 
 export type UpdateStoryPayload = {
     title?: string;
@@ -48,14 +49,11 @@ export const updateStory = async (id: number, payload: UpdateStoryPayload) => {
     }
 };
 
-export const updateStoryWithRedirect = async (id: number, payload: UpdateStoryPayload) => {
+export const updateStoryWithRedirect = async (id: number, payload: UpdateStoryPayload, locale: Locale) => {
     const { error } = await updateStory(id, payload);
     if (error) {
         return error;
     }
 
-    const headersList = await headers();
-    const locale = headersList.get('x-locale');
-
-    redirect(`/${locale}/dashboard/stories/${id}?toast=story-updated`);
+    redirect(`/${toLocale(locale)}/dashboard/stories/${id}?toast=story-updated`);
 };

@@ -41,7 +41,7 @@ export default async function AdminStoriesList(props: { params: Promise<{ locale
                             locale={locale}
                             viewHref={`/${locale}/dashboard/stories/${story.id}`}
                             editHref={`/${locale}/dashboard/stories/${story.id}/edit`}
-                            deleteAction={deleteStoryWithRedirect.bind(null, story.id)}
+                            deleteAction={deleteStoryWithRedirect.bind(null, story.id, locale)}
                             labels={labels}
                         />
                     ))}

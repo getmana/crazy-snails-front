@@ -41,7 +41,7 @@ export default async function AdminAlbumsList(props: { params: Promise<{ locale:
                             locale={locale}
                             viewHref={`/${locale}/dashboard/albums/${album.id}`}
                             editHref={`/${locale}/dashboard/albums/${album.id}/edit`}
-                            deleteAction={deleteAlbumWithRedirect.bind(null, album.id)}
+                            deleteAction={deleteAlbumWithRedirect.bind(null, album.id, locale)}
                             labels={labels}
                         />
                     ))}

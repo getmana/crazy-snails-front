@@ -50,7 +50,7 @@ export const CreateStoryForm = ({ locale }: CreateStoryFormProps) => {
         };
 
         startTransition(async () => {
-            const result = await createStoryWithRedirect(payload);
+            const result = await createStoryWithRedirect(payload, locale);
             if (result) {
                 setToastMessage({ message: getApiErrorMessage(result, apiErrors), type: 'error' });
             }

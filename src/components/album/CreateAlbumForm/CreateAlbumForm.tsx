@@ -69,7 +69,7 @@ export const CreateAlbumForm = ({ countries, locale, activities }: CreateAlbumFo
         };
 
         startTransition(async () => {
-            const result = await createAlbumWithRedirect(payload);
+            const result = await createAlbumWithRedirect(payload, locale);
             if (result) {
                 setToastMessage({ message: getApiErrorMessage(result, apiErrors), type: 'error' });
             }

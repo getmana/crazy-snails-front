@@ -1,12 +1,13 @@
 'use server';
 
 import { revalidateTag } from 'next/cache';
-import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 
 import { fetchWithAuth } from '@/api/authFetch';
 import { readErrorResponse, toUnexpectedError } from '@/api/readErrorResponse';
 import { CACHE_TAGS } from '@/constants';
+import type { Locale } from '@/i18n-config';
+import { toLocale } from '@/utils';
 
 export const deleteStory = async (id: number) => {
     try {
@@ -24,14 +25,11 @@ export const deleteStory = async (id: number) => {
     }
 };
 
-export const deleteStoryWithRedirect = async (id: number) => {
+export const deleteStoryWithRedirect = async (id: number, locale: Locale) => {
     const { error } = await deleteStory(id);
     if (error) {
         return error;
     }
 
-    const headersList = await headers();
-    const locale = headersList.get('x-locale');
-
-    redirect(`/${locale}/dashboard/stories?toast=story-deleted`);
+    redirect(`/${toLocale(locale)}/dashboard/stories?toast=story-deleted`);
 };

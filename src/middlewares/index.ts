@@ -3,7 +3,6 @@ import { NextRequest, NextResponse } from 'next/server';
 import { adminLocaleMiddleware } from './adminLocaleMiddleware';
 import { authPagesMiddleware } from './authPagesMiddleware';
 import { localeMiddleware } from './localeMiddleware';
-import { pathnameMiddleware } from './pathnameMiddleware';
 import { refreshTokenMiddleware } from './refreshTokenMiddleware';
 import { sessionMiddleware } from './sessionMiddleware';
 
@@ -18,5 +17,4 @@ export const middlewares: MiddlewareFunction[] = [
     authPagesMiddleware,
     refreshTokenMiddleware,
     adminLocaleMiddleware,
-    pathnameMiddleware,
 ];

@@ -6,6 +6,11 @@ type ErrorResponseBody = Omit<ErrorResponse, 'code'> & { code: string };
 
 const KNOWN_CODES: readonly string[] = Object.values(API_ERROR_CODES);
 
+const STATUS_FALLBACK_CODES: Partial<Record<number, ApiErrorCode>> = {
+    [HTTP_STATUS.TOO_MANY_REQUESTS]: API_ERROR_CODES.TOO_MANY_REQUESTS,
+    [HTTP_STATUS.PAYLOAD_TOO_LARGE]: API_ERROR_CODES.PAYLOAD_TOO_LARGE,
+};
+
 const isErrorResponseBody = (value: unknown): value is ErrorResponseBody =>
     !!value &&
     typeof value === 'object' &&
@@ -18,7 +23,11 @@ const isApiErrorCode = (code: string): code is ApiErrorCode => KNOWN_CODES.inclu
 export const readErrorResponse = async (response: Response): Promise<ErrorResponse> => {
     const body: unknown = await response.json().catch(() => null);
     if (!isErrorResponseBody(body)) {
-        return { statusCode: response.status, code: API_ERROR_CODES.UNEXPECTED_ERROR, message: response.statusText };
+        return {
+            statusCode: response.status,
+            code: STATUS_FALLBACK_CODES[response.status] ?? API_ERROR_CODES.UNEXPECTED_ERROR,
+            message: response.statusText,
+        };
     }
     if (!isApiErrorCode(body.code)) {
         console.error(`Unknown API error code "${body.code}": sync API_ERROR_CODES with cs-nest PUBLIC_ERROR_CODES`);
